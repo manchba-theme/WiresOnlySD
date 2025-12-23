@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WiresOnlyLA — WiresOnlySD (San Diego)</title>
+  <meta name="description" content="WiresOnlyLA - playful local cannabis delivery around San Diego">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#081426;
+      --bg2:#071431;
+      --accent1:#07c9a3; /* teal */
+      --accent2:#27a0ff; /* bright blue */
+      --paper:#0b1b2b;
+      --muted:#9fb3c9;
+      --fun:#ffd166;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Poppins,system-ui,Arial;background:radial-gradient(1200px 600px at 10% 10%, rgba(39,160,255,0.06), transparent), linear-gradient(180deg,var(--bg1),var(--bg2));color:#eaf6f6;-webkit-font-smoothing:antialiased}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{height:54px}
+    .brand{font-family:'Fredoka One', Poppins;font-size:20px;color:var(--accent1);}
+    nav a{color:var(--muted);margin-left:18px;text-decoration:none;font-weight:500}
+
+    .container{max-width:1100px;margin:28px auto;padding:0 20px}
+    .hero{display:flex;gap:24px;align-items:center}
+    .hero-left{flex:1}
+    h1{font-size:48px;margin:0 0 8px;line-height:1.02;color:#f6ffff;text-shadow:0 4px 20px rgba(5,20,30,0.6)}
+    p.lead{margin:0 0 18px;color:var(--muted);font-size:18px}
+    .cta{display:flex;gap:12px}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:12px 18px;border-radius:999px;color:#042433;text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+    .btn-ghost{padding:12px 18px;border-radius:999px;border:1px dashed rgba(255,255,255,0.06);color:var(--muted);text-decoration:none}
+
+    /* playful art column */
+    .art{width:420px;display:flex;flex-direction:column;gap:14px}
+    .card-art{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:18px;padding:16px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:28px}
+    .product{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:center}
+    .prod-icon{width:64px;height:64px;flex:0 0 64px;background:linear-gradient(135deg,var(--accent2),var(--accent1));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#021018;font-weight:800}
+    .prod-text h4{margin:0 0 6px;font-size:16px}
+    .prod-text p{margin:0;color:var(--muted);font-size:13px}
+
+    footer{padding:28px;text-align:center;color:var(--muted)}
+
+    /* background decorative leaves */
+    .bg-leaf{position:fixed;right:-120px;top:30%;opacity:0.08;transform:rotate(-18deg);pointer-events:none}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.7);z-index:9999}
+    .modal.hidden{display:none}
+    .modal-box{background:linear-gradient(180deg,#071927,#092834);padding:20px;border-radius:14px;border:2px solid rgba(255,255,255,0.04);width:94%;max-width:480px;text-align:center}
+    .modal-box h2{margin:0 0 8px;font-size:20px;color:#fff}
+    .modal-actions{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    .btn-yes{background:var(--accent1);color:#012;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-no{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted);padding:10px 14px;border-radius:10px;cursor:pointer}
+
+    @media (max-width:880px){.hero{flex-direction:column-reverse}.art{width:100%}.h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <!-- decorative SVG leaf -->
+  <svg class="bg-leaf" width="360" height="360" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 2c12 6 18 12 22 22-6 2-12 6-22 12-10-6-16-10-22-12C14 14 20 8 32 2z" fill="#07c9a3"/>
+  </svg>
+
+  <header>
+    <div class="logo container" style="align-items:center">
+      <!-- simple SVG logo -->
+      <svg viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#07c9a3"/><stop offset="1" stop-color="#27a0ff"/></linearGradient>
+        </defs>
+        <g>
+          <text x="0" y="40" font-family="Fredoka One, Poppins" font-size="28" fill="url(#g)">WiresOnly</text>
+          <text x="130" y="40" font-family="Poppins" font-size="16" fill="#9fb3c9">SD</text>
+        </g>
+      </svg>
+      <div class="brand">WiresOnlySD</div>
+      <img src="images/stoner3.png" alt="Stoner 3" style="width:50px;height:50px;border-radius:10px;margin-left:10px;">
+    </div>
+    <nav style="padding-right:28px">
+      <a href="#categories">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Fast delivery in San Diego.</h1>
+        <p class="lead">WiresOnlySD — curated cannabis, delivered quick. Fun, local.</p>
+        <div class="cta">
+          <a class="btn-primary" href="#categories">Browse Menu</a>
+          <a class="btn-ghost" href="#about">Our Story</a>
+        </div>
+        <img src="images/stoner1.png" alt="Stoner 1" style="width:80px;height:80px;border-radius:10px;margin-top:20px;">
+
+        <div id="categories" class="grid">
+          <div class="product">
+            <div class="prod-icon" aria-hidden="true">
+              <!-- leaf icon -->
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c3 2 5 4 7 7-3 1-6 3-9 7-3-4-6-6-9-7 2-3 4-5 11-7z" fill="#021018" opacity="0.15"/><path d="M12 2c3 2 5 4 7 7-3 1-6 3-9 7-3-4-6-6-9-7 2-3 4-5 11-7z" fill="white" opacity="0.12"/></svg>
+            </div>
+            <div class="prod-text">
+              <h4>Flower</h4>
+              <p>Top-shelf strains, single buds and ozs.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <div class="prod-icon">
+              <!-- edible icon -->
+              <svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="6" width="18" height="12" rx="2" ry="2" fill="#021018" opacity="0.12"/></svg>
+            </div>
+            <div class="prod-text">
+              <h4>Edibles</h4>
+              <p>Gummies, chocolates, micro-dosed treats.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <div class="prod-icon">
+              <!-- vape icon -->
+              <svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="4" width="6" height="16" rx="2" fill="#021018" opacity="0.12"/></svg>
+            </div>
+            <div class="prod-text">
+              <h4>Vapes</h4>
+              <p>Cartridges, disposables, all the hits.</p>
+            </div>
+          </div>
+
+          <div class="product">
+            <div class="prod-icon">
+              <!-- preroll icon -->
+              <svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12h14v3H3z" fill="#021018" opacity="0.12"/></svg>
+            </div>
+            <div class="prod-text">
+              <h4>Pre-rolls</h4>
+              <p>Ready-to-go joints and cones.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="art">
+        <div class="card-art">
+          <h3 style="margin:0 0 8px;color:#e9fbfb">Art & Drops</h3>
+          <p style="margin:0;color:var(--muted)">We post limited art drops and collabs with San Diego creatives. Follow for surprises.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" style="margin-top:28px">
+      <div style="display:flex;align-items:center;gap:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+        <div>
+          <h3 style="margin:0 0 8px">About WiresOnlySD</h3>
+          <p style="margin:0;color:var(--muted)">We deliver curated cannabis around San Diego with an artistic twist — local, playful, and compliant.</p>
+        </div>
+        <img src="images/stoner2.png" alt="Stoner 2" style="width:80px;height:80px;border-radius:10px;">
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © WiresOnlySD — Local delivery in San Diego. Must be 21+ to order.
+  </footer>
+
+  <!-- Age gate modal (keeps the same logic) -->
+  <div id="ageModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="modal-box">
+      <h2 id="ageTitle">Are you 21 or older?</h2>
+      <p style="color:var(--muted)">WiresOnlySD serves adults only. Confirm to enter.</p>
+      <div class="modal-actions">
+        <button class="btn-yes" id="btnYes">Yes — I'm 21+</button>
+        <button class="btn-no" id="btnNo">No — Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const modal = document.getElementById('ageModal');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+
+      function hideModal(){ modal.classList.add('hidden'); }
+      function showModal(){ modal.classList.remove('hidden'); }
+
+      // Always show modal on page load
+      showModal();
+
+      btnYes.addEventListener('click', function(){
+        hideModal();
+      });
+
+      btnNo.addEventListener('click', function(){ window.location.href = 'https://www.google.com'; });
+
+      // prevent interactions outside modal until verified
+      document.addEventListener('click', function(e){
+        if(!modal.classList.contains('hidden')){
+          if(!modal.contains(e.target)){
+            e.preventDefault(); e.stopPropagation(); showModal();
+          }
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>
